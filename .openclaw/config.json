@@ -1,0 +1,103 @@
+{
+  "agents": {
+    "list": [
+      {
+        "id": "test-coordinator",
+        "name": "测试指挥官",
+        "model": "zai/glm-5",
+        "tools": ["read", "write", "exec", "sessions_spawn"],
+        "skills": ["coordinator-skill"],
+        "cwd": "${PROJECT_ROOT}",
+        "description": "协调测试团队，拆解需求，汇总报告"
+      },
+      {
+        "id": "tester-bluetooth",
+        "name": "蓝牙测试员",
+        "model": "zai/glm-5",
+        "tools": ["read", "write", "exec"],
+        "skills": ["bluetooth-test-skill", "retriever-skill", "contributor-skill", "script-generator-skill"],
+        "cwd": "${PROJECT_ROOT}",
+        "description": "执行蓝牙模块测试"
+      },
+      {
+        "id": "tester-wifi",
+        "name": "WiFi测试员",
+        "model": "zai/glm-5",
+        "tools": ["read", "write", "exec"],
+        "skills": ["wifi-test-skill", "retriever-skill", "contributor-skill", "script-generator-skill"],
+        "cwd": "${PROJECT_ROOT}",
+        "description": "执行WiFi模块测试"
+      },
+      {
+        "id": "tester-audio",
+        "name": "音频测试员",
+        "model": "zai/glm-5",
+        "tools": ["read", "write", "exec"],
+        "skills": ["audio-test-skill", "retriever-skill", "contributor-skill", "script-generator-skill"],
+        "cwd": "${PROJECT_ROOT}",
+        "description": "执行音频模块测试"
+      },
+      {
+        "id": "tester-power",
+        "name": "电源测试员",
+        "model": "zai/glm-5",
+        "tools": ["read", "write", "exec"],
+        "skills": ["power-test-skill", "retriever-skill", "contributor-skill", "script-generator-skill"],
+        "cwd": "${PROJECT_ROOT}",
+        "description": "执行电源模块测试"
+      },
+      {
+        "id": "analyzer",
+        "name": "反馈分析员",
+        "model": "zai/glm-5",
+        "tools": ["read", "write"],
+        "skills": ["feedback-analyzer-skill"],
+        "cwd": "${PROJECT_ROOT}",
+        "description": "分析人工反馈，生成改进建议"
+      },
+      {
+        "id": "optimizer",
+        "name": "技能优化员",
+        "model": "zai/glm-5",
+        "tools": ["read", "write", "exec"],
+        "skills": ["skill-optimizer-skill"],
+        "cwd": "${PROJECT_ROOT}",
+        "description": "根据分析结果修改技能文件"
+      },
+      {
+        "id": "publisher",
+        "name": "技能发布员",
+        "model": "zai/glm-5",
+        "tools": ["read", "write", "exec"],
+        "skills": ["skill-publisher-skill"],
+        "cwd": "${PROJECT_ROOT}",
+        "description": "审核变更，发布新版本"
+      }
+    ]
+  },
+  "mcp": {
+    "servers": [
+      {
+        "id": "serial-mcp",
+        "name": "串口适配器",
+        "command": "python",
+        "args": ["-m", "mcp-adapters.serial-mcp.src.server"],
+        "cwd": "${PROJECT_ROOT}"
+      },
+      {
+        "id": "ssh-mcp",
+        "name": "SSH适配器",
+        "command": "python",
+        "args": ["-m", "mcp-adapters.ssh-mcp.src.server"],
+        "cwd": "${PROJECT_ROOT}"
+      },
+      {
+        "id": "http-mcp",
+        "name": "HTTP API适配器",
+        "command": "python",
+        "args": ["-m", "mcp-adapters.http-mcp.src.server"],
+        "cwd": "${PROJECT_ROOT}"
+      }
+    ]
+  }
+}

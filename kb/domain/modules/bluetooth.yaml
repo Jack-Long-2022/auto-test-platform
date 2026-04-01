@@ -1,0 +1,61 @@
+# 蓝牙模块规格
+
+module:
+  id: bluetooth
+  name: 蓝牙模块
+  version: 4.0
+  protocols:
+    - BLE
+    - Classic
+
+features:
+  - name: pairing
+    description: 蓝牙配对
+    timeout_seconds: 15
+    retry_count: 3
+
+  - name: connection
+    description: 蓝牙连接
+    timeout_seconds: 10
+
+  - name: transmission
+    description: 数据传输
+    max_packet_size: 1024
+
+interfaces:
+  serial:
+    baud_rate: 115200
+    commands:
+      - bt scan start
+      - bt scan stop
+      - bt pair {device_id}
+      - bt connect {device_id}
+      - bt disconnect
+      - bt status
+      - bt clear history
+
+test_scenarios:
+  - id: BT-PAIR-001
+    name: 首次配对
+    priority: P0
+
+  - id: BT-PAIR-002
+    name: 重连配对
+    priority: P1
+
+  - id: BT-CONN-001
+    name: 基础连接
+    priority: P0
+
+  - id: BT-TRANS-001
+    name: 数据传输
+    priority: P1
+
+known_issues:
+  - id: BT-ISSUE-001
+    description: 某些旧设备需要先清除历史配对
+    workaround: 在配对前执行 bt clear history
+
+  - id: BT-ISSUE-002
+    description: 部分设备配对超时需要更长等待
+    workaround: 将超时时间设置为 25 秒
